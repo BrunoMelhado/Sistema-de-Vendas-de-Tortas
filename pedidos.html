@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ff6b35">
+    <title>Pedidos - Sistema de Vendas de Tortas</title>
+    
+    <!-- Importação do CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Importação de ícones (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Container principal que envolve toda a aplicação -->
+    <div class="app-container">
+        
+        <!-- MENU LATERAL (SIDEBAR) -->
+        <!-- Reaproveitamos o mesmo sidebar do dashboard -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-birthday-cake"></i>
+                    <a href="index.html" class="logo-text">Home</a>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <!-- Menu Cadastros -->
+                <div class="menu-item">
+                    <div class="menu-header" onclick="toggleMenu('cadastros')">
+                        <i class="fas fa-folder"></i>
+                        <span class="menu-text">Cadastros</span>
+                        <i class="fas fa-chevron-down menu-arrow"></i>
+                    </div>
+                    <div class="submenu" id="cadastros-submenu">
+                        <a href="produtos.html" class="submenu-item">
+                            <i class="fas fa-box"></i>
+                            <span class="menu-text">Produtos</span>
+                        </a>
+                        <a href="clientes.html" class="submenu-item">
+                            <i class="fas fa-users"></i>
+                            <span class="menu-text">Clientes</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Menu Pedidos (NOVO) -->
+                <div class="menu-item">
+                    <a href="pedidos.html" class="submenu-item active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="menu-text">Pedidos</span>
+                    </a>
+                </div>
+                
+                <!-- Menu Relatórios -->
+                <div class="menu-item">
+                    <div class="menu-header" onclick="toggleMenu('relatorios')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="menu-text">Relatórios</span>
+                        <i class="fas fa-chevron-down menu-arrow"></i>
+                    </div>
+                    <div class="submenu" id="relatorios-submenu">
+                        <a href="relatorio-vendas.html" class="submenu-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="menu-text">Relatório de Vendas</span>
+                        </a>
+                        <a href="#" class="submenu-item">
+                            <i class="fas fa-warehouse"></i>
+                            <span class="menu-text">Estoque</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- ÁREA PRINCIPAL DE CONTEÚDO -->
+        <main class="main-content">
+            
+            <!-- CABEÇALHO DA PÁGINA -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title">Acompanhamento de Pedidos</h1>
+                    <p class="page-subtitle">Gerencie e acompanhe seus pedidos em tempo real</p>
+                </div>
+                <div class="header-right">
+                    <!-- Indicador de atualização automática -->
+                    <div class="auto-refresh-indicator">
+                        <i class="fas fa-sync-alt fa-spin"></i>
+                        <span>Atualização automática</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- SEÇÃO DE FILTROS -->
+            <!-- Aqui ficam os filtros para buscar pedidos -->
+            <section class="filters-section">
+                <div class="filters-header">
+                    <h2 class="filters-title">
+                        <i class="fas fa-filter"></i>
+                        Filtros
+                    </h2>
+                    <button class="btn-clear-filters" onclick="limparFiltros()">
+                        <i class="fas fa-times"></i>
+                        Limpar Filtros
+                    </button>
+                </div>
+                
+                <div class="filters-container">
+                    <!-- Filtro por número do pedido -->
+                    <div class="filter-group">
+                        <label for="filtroNumero">Número do Pedido:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-hashtag"></i>
+                            <input 
+                                type="text" 
+                                id="filtroNumero" 
+                                placeholder="Ex: 1001"
+                                onkeyup="aplicarFiltros()"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Filtro por nome do cliente -->
+                    <div class="filter-group">
+                        <label for="filtroCliente">Nome do Cliente:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input 
+                                type="text" 
+                                id="filtroCliente" 
+                                placeholder="Digite o nome do cliente..."
+                                onkeyup="aplicarFiltros()"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Filtro por status -->
+                    <div class="filter-group">
+                        <label for="filtroStatus">Status:</label>
+                        <select id="filtroStatus" onchange="aplicarFiltros()">
+                            <option value="todos">Todos</option>
+                            <option value="em-preparo">Em preparo</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Filtro por data -->
+                    <div class="filter-group">
+                        <label for="filtroData">Data:</label>
+                        <input 
+                            type="date" 
+                            id="filtroData" 
+                            onchange="aplicarFiltros()"
+                        >
+                    </div>
+                    
+                    <!-- Filtro por produto -->
+                    <div class="filter-group">
+                        <label for="filtroProduto">Produto:</label>
+                        <select id="filtroProduto" onchange="aplicarFiltros()">
+                            <option value="">Todos os produtos</option>
+                            <!-- Opções serão preenchidas via JavaScript -->
+                        </select>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- TABELA DE PEDIDOS -->
+            <!-- Aqui será exibida a listagem de pedidos em tempo real -->
+            <section class="orders-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-shopping-cart"></i>
+                        Pedidos em Tempo Real
+                        <span class="results-count" id="resultsCount">(0 pedidos)</span>
+                    </h2>
+                    <div class="table-actions">
+                        <button class="btn-refresh" onclick="refreshOrders()">
+                            <i class="fas fa-sync-alt"></i>
+                            Atualizar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Estatísticas rápidas -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon preparing">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="statPreparo">0</h3>
+                            <p class="stat-label">Em Preparo</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="statConcluido">0</h3>
+                            <p class="stat-label">Concluídos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon delivery">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="statEntrega">0</h3>
+                            <p class="stat-label">Para Entrega</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pickup">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="statRetirada">0</h3>
+                            <p class="stat-label">Para Retirada</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>N° Pedido</th>
+                                <th>Cliente</th>
+                                <th>Prédio</th>
+                                <th>Andar</th>
+                                <th>Tipo</th>
+                                <th>Qtd. Produtos</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Tempo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- As linhas da tabela serão inseridas aqui via JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- Mensagem quando não há pedidos -->
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Nenhum pedido encontrado</h3>
+                        <p>Tente ajustar os filtros ou aguarde novos pedidos.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Importação do JavaScript (no final do body para melhor performance) -->
+    <script src="js/services/mockData.js"></script>
+    <script src="js/pedidos.js"></script>
+</body>
+</html>

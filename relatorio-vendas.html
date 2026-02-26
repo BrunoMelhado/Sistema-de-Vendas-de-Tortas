@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Relatório de Vendas - Sistema de Vendas de Tortas">
+    <meta name="keywords" content="relatório, vendas, tortas, sistema">
+    <meta name="author" content="Sistema de Tortas">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon e ícones -->
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,">
+    <link rel="apple-touch-icon" href="data:image/x-icon;base64,">
+    
+    <!-- Meta tags para mobile -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ff6b35">
+    
+    <title>Relatório de Vendas - Sistema de Vendas de Tortas</title>
+    
+    <!-- Importação do CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Container principal que envolve toda a aplicação -->
+    <div class="app-container">
+        
+        <!-- MENU LATERAL (SIDEBAR) -->
+        <!-- Reaproveitamos o mesmo sidebar do dashboard -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-birthday-cake"></i>
+                    <a href="index.html" class="logo-text">Home</a>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <!-- Menu Cadastros -->
+                <div class="menu-item">
+                    <div class="menu-header" onclick="toggleMenu('cadastros')">
+                        <i class="fas fa-users"></i>
+                        <span class="menu-text">Cadastros</span>
+                        <i class="fas fa-chevron-down menu-arrow"></i>
+                    </div>
+                    <div class="submenu" id="cadastros-submenu">
+                        <a href="clientes.html" class="submenu-item">
+                            <i class="fas fa-user-friends"></i>
+                            <span class="menu-text">Clientes</span>
+                        </a>
+                        <a href="produtos.html" class="submenu-item">
+                            <i class="fas fa-box"></i>
+                            <span class="menu-text">Produtos</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Menu Pedidos -->
+                <div class="menu-item">
+                    <a href="pedidos.html" class="menu-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="menu-text">Pedidos</span>
+                    </a>
+                </div>
+                
+                <!-- Menu Relatórios -->
+                <div class="menu-item">
+                    <div class="menu-header" onclick="toggleMenu('relatorios')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="menu-text">Relatórios</span>
+                        <i class="fas fa-chevron-down menu-arrow"></i>
+                    </div>
+                    <div class="submenu" id="relatorios-submenu">
+                        <a href="relatorio-vendas.html" class="submenu-item active">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="menu-text">Relatório de Vendas</span>
+                        </a>
+                        <a href="#" class="submenu-item">
+                            <i class="fas fa-warehouse"></i>
+                            <span class="menu-text">Estoque</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- ÁREA PRINCIPAL DE CONTEÚDO -->
+        <!-- Aqui ficará todo o conteúdo do relatório -->
+        <main class="main-content">
+            
+            <!-- CABEÇALHO DA PÁGINA -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title">Relatório de Vendas</h1>
+                    <p class="page-subtitle">Análise completa dos produtos vendidos</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" onclick="exportarRelatorio()">
+                        <i class="fas fa-download"></i>
+                        Exportar
+                    </button>
+                    <button class="btn btn-secondary" onclick="refreshRelatorio()">
+                        <i class="fas fa-sync-alt"></i>
+                        Atualizar
+                    </button>
+                </div>
+            </header>
+            
+            <!-- CONTEÚDO PRINCIPAL -->
+            <section class="content">
+                
+                <!-- CARDS DE RESUMO -->
+                <!-- Cards com estatísticas rápidas do relatório -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon sales">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="totalVendas">R$ 0,00</h3>
+                            <p class="stat-label">Total em Vendas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon products">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="totalProdutos">0</h3>
+                            <p class="stat-label">Produtos Vendidos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stock">
+                            <i class="fas fa-warehouse"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="estoqueBaixo">0</h3>
+                            <p class="stat-label">Estoque Baixo</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon active">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="produtosAtivos">0</h3>
+                            <p class="stat-label">Produtos Ativos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SEÇÃO DE FILTROS -->
+                <!-- Filtros para refinar o relatório -->
+                <section class="filters-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Filtros do Relatório</h2>
+                        <button class="btn btn-outline" onclick="limparFiltros()">
+                            <i class="fas fa-eraser"></i>
+                            Limpar Filtros
+                        </button>
+                    </div>
+                    
+                    <div class="filters-container">
+                        <!-- Filtro por nome do produto -->
+                        <div class="filter-group">
+                            <label for="filtroNome">Nome do Produto:</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-search"></i>
+                                <input 
+                                    type="text" 
+                                    id="filtroNome" 
+                                    placeholder="Digite o nome do produto..."
+                                    onkeyup="aplicarFiltros()"
+                                >
+                            </div>
+                        </div>
+                        
+                        <!-- Filtro por status -->
+                        <div class="filter-group">
+                            <label for="filtroStatus">Status:</label>
+                            <select id="filtroStatus" onchange="aplicarFiltros()">
+                                <option value="todos">Todos</option>
+                                <option value="ativo">Ativo</option>
+                                <option value="inativo">Inativo</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Filtro por faixa de preço -->
+                        <div class="filter-group">
+                            <label for="filtroPrecoMin">Preço Mínimo:</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                                <input 
+                                    type="number" 
+                                    id="filtroPrecoMin" 
+                                    placeholder="0,00"
+                                    step="0.01"
+                                    min="0"
+                                    onchange="aplicarFiltros()"
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="filtroPrecoMax">Preço Máximo:</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                                <input 
+                                    type="number" 
+                                    id="filtroPrecoMax" 
+                                    placeholder="999,99"
+                                    step="0.01"
+                                    min="0"
+                                    onchange="aplicarFiltros()"
+                                >
+                            </div>
+                        </div>
+                        
+                        <!-- Filtro por estoque -->
+                        <div class="filter-group">
+                            <label for="filtroEstoque">Estoque Mínimo:</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-boxes"></i>
+                                <input 
+                                    type="number" 
+                                    id="filtroEstoque" 
+                                    placeholder="0"
+                                    min="0"
+                                    onchange="aplicarFiltros()"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- TABELA DE RELATÓRIO -->
+                <!-- Tabela principal com os dados do relatório -->
+                <section class="report-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Produtos Vendidos</h2>
+                        <div class="results-count" id="resultsCount">
+                            0 produto(s) encontrado(s)
+                        </div>
+                    </div>
+                    
+                    <!-- Dica de uso para o usuário -->
+                    <div class="usage-tip">
+                        <i class="fas fa-info-circle"></i>
+                        <span><strong>Dica:</strong> Clique em qualquer linha da tabela para abrir o cadastro do produto.</span>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome do Produto</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody">
+                                <!-- As linhas da tabela serão inseridas aqui via JavaScript -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- Mensagem quando não há dados -->
+                        <div class="no-results" id="noResults" style="display: none;">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Nenhum produto encontrado</h3>
+                            <p>Tente ajustar os filtros ou aguarde novos dados.</p>
+                        </div>
+                    </div>
+                </section>
+                
+            </section>
+        </main>
+    </div>
+    
+    <!-- Importação dos JavaScripts -->
+    <!-- jQuery (dependência para alguns componentes) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- JavaScript principal do sistema -->
+    <script src="js/main.js"></script>
+    
+    <!-- Serviço de dados do relatório (camada de dados) -->
+    <script src="js/services/relatorioVendasService.js"></script>
+    
+    <!-- JavaScript específico do relatório de vendas -->
+    <script src="js/relatorio-vendas.js"></script>
+    
+    <!-- Script de inicialização -->
+    <script>
+        // Inicialização quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Página de Relatório de Vendas carregada');
+            // O resto da inicialização será feito pelo relatorio-vendas.js
+        });
+    </script>
+</body>
+</html>
